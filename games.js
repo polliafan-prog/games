@@ -44,6 +44,7 @@ window.SETTINGS = {
      tint: 'blue',                        // цвет обложки: leaf, pink, blue, farm, cave, planet, lake, snow
      price: 300,                          // цена в рублях; 0 — бесплатно; null — «цена уточняется»
      link: '',                            // ТОЛЬКО для бесплатных: ссылка на игру или файл. Это может быть файл в папке free
+     demo: '',                            // для платных: ссылка на бесплатную демо-версию (появится кнопка «▶ Демо»)
                                           // (например 'igra.html' или 'igra.pptx') или ссылка на Яндекс Диск / Google Диск.
                                           // Тогда вместо «+» появится кнопка «Забрать», и игра откроется сразу, без заявки.
      format: 'browser',                   // 'browser' — браузерная игра, 'ppt' — PowerPoint, 'sheet' — рабочий лист
@@ -65,6 +66,21 @@ window.SETTINGS = {
    ===================================================================== */
 
 window.GAMES = [
+  {
+    id: 'tishka', title: 'Тишкины именины', sub: 'Звук Ш во фразах и связной речи', glyph: 'Ш', tint: 'farm',
+    added: '2026-11-23', price: 700, demo: 'https://polliafan-prog.github.io/tishka-demo/', format: 'browser', brand: 'own', is3d: true, artic: false,
+    tags: ['3D', 'Звук Ш', 'Связная речь'],
+    desc: 'У мышонка Тишки праздник! Ребёнок помогает украсить веранду, встречает гостей с подарками, играет в кошки-мышки и задувает огоньки на пышке. Звук Ш закрепляется во фразах, предложениях и рассказе.',
+    points: ['Три уровня: фраза, предложение, рассказ', 'Режим без звуков Р, Л, С, З и со всеми звуками', 'Пример фразы для взрослого — можно выключить', 'Бесплатная демо-версия — попробуйте до покупки'],
+    media: [
+      { type: 'img', src: 'tishka-1.webp' },
+      { type: 'img', src: 'tishka-2.webp' },
+      { type: 'img', src: 'tishka-3.webp' },
+      { type: 'img', src: 'tishka-4.webp' },
+      { type: 'img', src: 'tishka-5.webp' },
+      { type: 'img', src: 'tishka-6.webp' }
+    ]
+  },
   {
     id: 'noch-planeta', title: 'Ночная планета слов', sub: 'Слоговая структура, 4–6 тип', glyph: 'Сл', tint: 'cave',
     added: '2026-11-20', price: 500, format: 'browser', brand: 'own', is3d: true, artic: false,

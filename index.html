@@ -157,6 +157,10 @@ nav.menu a:hover{border-color:currentColor}
 .act.add{background:var(--accent);color:var(--accent-ink)}
 .act.add.on{background:var(--chip);color:var(--accent)}
 .act.get{background:var(--ok);color:#fff}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo-link{font-size:13px;font-weight:600;color:var(--ok);text-decoration:none;border:1.5px solid var(--ok);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.demo-link:hover{background:var(--ok);color:#fff}
+.big-btn.demo-big{display:block;text-align:center;text-decoration:none;background:transparent;color:var(--ok);border:1.5px solid var(--ok)}
 button,a.act,.chip,.pill{-webkit-tap-highlight-color:transparent}
 .act,.chip,.pill,.big-btn,.notes-btn,.more,.close{transition:transform .12s ease, background-color .15s, color .15s, box-shadow .15s}
 .act:active,.chip:active,.pill:active,.big-btn:active,.notes-btn:active,.more:active,.close:active{transform:scale(.95)}
@@ -377,6 +381,7 @@ const LOGOS = (SETTINGS.logosName || 'Logos').replace(/^@/,''), PARTNER = SETTIN
 const TG = SETTINGS.telegramUser || 'polliafan', PHONE = SETTINGS.phone || '+79231240038';
 const $ = s => document.querySelector(s);
 const getLink = g => g.price === 0 && !!String(g.link || '').trim();
+const demoOf = g => g.price !== 0 ? String(g.demo || '').trim() : '';
 const fmt = p => p === 0 ? 'Бесплатно' : p == null ? 'Цена уточняется' : p.toLocaleString('ru-RU') + ' ₽';
 
 let notes = [];
@@ -431,7 +436,7 @@ function cardHTML(g){
         <h3>${g.title}</h3><div class="sub">${g.sub}</div>
       </div>
       <div class="card-foot">
-        <div class="price${free?' is-free':''}">${g.soon ? '<span class="soon-txt">Скоро выйдет</span>' : fmt(g.price)}</div>
+        <div class="price-row"><div class="price${free?' is-free':''}">${g.soon ? '<span class="soon-txt">Скоро выйдет</span>' : fmt(g.price)}</div>${demoOf(g) && !g.soon ? `<a class="demo-link" href="${esc(demoOf(g))}" target="_blank" rel="noopener">▶ Демо бесплатно</a>` : ''}</div>
         <div class="acts">
           <button class="act ghost" type="button" data-open="${g.id}">Подробнее</button>
           ${g.soon ? `<span class="act soon-pill">⏳ Скоро</span>` : getLink(g) ? freeBtn(g,'act get') : `<button class="act add${on?' on':''}" type="button" data-add="${g.id}" aria-pressed="${on}">${on?'✓ В заметках':'＋ В заметки'}</button>`}
@@ -549,7 +554,7 @@ function openGame(id){
       <p style="margin:0">${g.desc}</p>
       ${g.points.length?`<ul>${g.points.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}
       <div class="price" style="font-size:20px">${fmt(g.price)}</div>
-      ${g.soon ? `<div class="logos-note">⏳ Игра скоро выйдет. Следите за новостями в телеграм-канале <b>@polliafania</b>.</div>` : getLink(g) ? freeBtn(g,'big-btn get-big') + `<p class="hint">Бесплатно, заявка не нужна.</p>` : `<button class="big-btn${on?' ghost':''}" type="button" data-add="${g.id}">${on?'Убрать из заметок':'Добавить в заметки'}</button>`}
+      ${g.soon ? `<div class="logos-note">⏳ Игра скоро выйдет. Следите за новостями в телеграм-канале <b>@polliafania</b>.</div>` : getLink(g) ? freeBtn(g,'big-btn get-big') + `<p class="hint">Бесплатно, заявка не нужна.</p>` : (demoOf(g) ? `<a class="big-btn demo-big" href="${esc(demoOf(g))}" target="_blank" rel="noopener">▶ Попробовать демо-версию</a><p class="hint">Демо бесплатно, откроется в новой вкладке. Полная версия — ${fmt(g.price)}.</p>` : '') + `<button class="big-btn${on?' ghost':''}" type="button" data-add="${g.id}">${on?'Убрать из заметок':'Добавить в заметки'}</button>`}
       <button class="big-btn ghost close-row" type="button" data-close>Закрыть</button>
     </div>`;
   m._game = g; m.scrollTop = 0;
