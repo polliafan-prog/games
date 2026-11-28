@@ -67,6 +67,18 @@ window.SETTINGS = {
 
 window.GAMES = [
   {
+    id: 'elochka', title: 'Новогодний мир: ёлочка', sub: 'Артикуляционная гимнастика', glyph: 'Арт', tint: 'leaf',
+    added: '2026-11-28', price: 0, link: 'https://polliafan-prog.github.io/novogodnyaya-elochka/index.html', format: 'browser', brand: 'own', is3d: true, artic: true,
+    tags: ['3D', 'Артикуляция', 'Новый год'],
+    desc: 'Праздничная площадь зимнего городка с огромной ёлкой. Выбранные упражнения висят на ёлке серыми игрушками. Ребёнок крутит ёлку, находит игрушку, выполняет упражнение перед зеркалом, и игрушка становится цветной. Когда раскрашены все, ёлка зажигается огнями.',
+    points: ['21 упражнение, логопед сам выбирает нужные', 'Каждое упражнение — объёмная 3D-игрушка', 'Новогодняя музыка, отдельная громкость музыки и звуков', 'Полный экран на компьютере и телефоне'],
+    media: [
+      { type: 'img', src: 'elochka-1.webp' },
+      { type: 'img', src: 'elochka-3.webp' },
+      { type: 'img', src: 'elochka-2.webp' }
+    ]
+  },
+  {
     id: 'tishka', title: 'Тишкины именины', sub: 'Звук Ш во фразах и связной речи', glyph: 'Ш', tint: 'farm',
     added: '2026-11-23', price: 700, demo: 'https://polliafan-prog.github.io/tishka-demo/', format: 'browser', brand: 'own', is3d: true, artic: false,
     tags: ['3D', 'Звук Ш', 'Связная речь'],
