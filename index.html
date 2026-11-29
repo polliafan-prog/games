@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Каталог логопедических игр</title>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114763701', 'ym');
+
+    ym(114763701, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114763701" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:wght@400;500;600;700&display=swap">
@@ -274,6 +287,10 @@ textarea{min-height:76px;resize:vertical}
   .about .photo{max-width:220px;aspect-ratio:1}
   .blob{padding:20px 34px}
 }
+.cookie{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;margin:0 auto;max-width:620px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 14px 40px -12px rgba(14,18,48,.45);padding:12px 12px 12px 18px;display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.4}
+.cookie p{margin:0;flex:1}
+.cookie .big-btn{padding:10px 18px;flex:none}
+@media (max-width:480px){.cookie{flex-direction:column;align-items:stretch}.cookie .big-btn{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -367,6 +384,7 @@ textarea{min-height:76px;resize:vertical}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden></div>
 <div class="player" id="player" hidden><div class="player-bar"><b id="playerTitle"></b><a id="playerNew" href="#" target="_blank" rel="noopener" class="mini">Открыть в новой вкладке</a><button type="button" class="close" id="playerClose" aria-label="Закрыть игру">×</button></div><iframe id="playerFrame" title="Игра" allow="fullscreen; autoplay"></iframe></div>
 <div class="cartbar" id="cartbar" hidden><span id="cbText"></span><button type="button" class="big-btn" id="cbOpen">Оформить заявку →</button></div>
+<div class="cookie" id="cookieBar" role="region" aria-label="Уведомление о cookie" hidden><p>Сайт использует cookie и сервис Яндекс Метрика, чтобы считать посещения и делать каталог удобнее. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</p><button type="button" class="big-btn" id="cookieOk">Хорошо</button></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Заметки" hidden></aside>
 
 <script>document.write('<script src="games.js?v=' + Date.now() + '"><\/script>');</script>
@@ -380,6 +398,9 @@ const GAMES = (window.GAMES || []).map(g => ({
 const LOGOS = (SETTINGS.logosName || 'Logos').replace(/^@/,''), PARTNER = SETTINGS.logosPartner || '@amarynnis';
 const TG = SETTINGS.telegramUser || 'polliafan', PHONE = SETTINGS.phone || '+79231240038';
 const $ = s => document.querySelector(s);
+/* Цели Яндекс Метрики */
+const goal = name => { try { if (window.ym) ym(114763701, 'reachGoal', name); } catch(e) {} };
+try { if (localStorage.getItem('lg-cookie') !== '1') $('#cookieBar').hidden = false; } catch(e) { $('#cookieBar').hidden = false; }
 const getLink = g => g.price === 0 && !!String(g.link || '').trim();
 const demoOf = g => g.price !== 0 ? String(g.demo || '').trim() : '';
 const fmt = p => p === 0 ? 'Бесплатно' : p == null ? 'Цена уточняется' : p.toLocaleString('ru-RU') + ' ₽';
@@ -663,6 +684,13 @@ async function copy(text, btn){
 let DL = null;
 try { window.claude?.use?.('downloads')?.then(x => { DL = x; }).catch(()=>{}); } catch(e) {}
 document.addEventListener('click', async e => {
+  { const gt = e.target.closest('a.get, a.get-big, button.get, button.get-big, [data-play], a.demo-link, a.demo-big, [data-add], #cookieOk');
+    if (gt) {
+      if (gt.id === 'cookieOk') { try { localStorage.setItem('lg-cookie','1'); } catch(x){} $('#cookieBar').hidden = true; return; }
+      if (gt.matches('a.demo-link, a.demo-big')) goal('demo');
+      else if (gt.dataset.add) { if (!notes.includes(gt.dataset.add)) goal('v_zametki'); }
+      else goal('besplatnaya_igra');
+    } }
   const fl = e.target.closest('a.get, a.get-big');
   if (fl && DL && !/^https?:/i.test(fl.getAttribute('href'))) {
     e.preventDefault();
@@ -701,9 +729,10 @@ document.addEventListener('submit', e => {
   const err = $('#fErr');
   if(!f.name || !f.contact){ err.textContent='Укажите имя и Telegram или номер телефона, чтобы я могла ответить.'; err.hidden=false; return; }
   try { localStorage.setItem('lg-form', JSON.stringify(f)); } catch(x){}
+  goal('zayavka');
   const btn = $('#sendBtn'); btn.disabled = true; btn.textContent = 'Отправляю…';
   sendToTelegram(buildMsg(f)).then(ok => {
-    if (ok) { notes = []; saveNotes(); render(); renderNotes('done'); }
+    if (ok) { goal('zayavka_otpravlena'); notes = []; saveNotes(); render(); renderNotes('done'); }
     else renderNotes('sent', !!((SETTINGS.orderUrl||'').trim() || ([].concat(SETTINGS.telegramBotToken||'').join('').length > 20 && SETTINGS.telegramChatId)));
   });
 });
