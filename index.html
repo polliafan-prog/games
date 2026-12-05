@@ -1873,6 +1873,27 @@ textarea{min-height:76px;resize:vertical}
 .cookie{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;width:max-content;max-width:calc(100vw - 24px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 24px -10px rgba(14,18,48,.35);padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.3}
 .cookie p{margin:0}
 .cookie .big-btn{padding:7px 16px;font-size:13px;flex:none}
+
+/* advent banner */
+.advent{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin:0 0 44px;padding:28px 32px;border-radius:26px;background:radial-gradient(120% 140% at 0% 0%,#8e2a2a 0%,#6a1a1d 45%,#5a1416 100%);color:#F7ECDC;text-decoration:none;box-shadow:0 14px 34px -20px rgba(90,20,22,.75);transition:transform .2s,box-shadow .2s}
+.advent:hover{transform:translateY(-2px);box-shadow:0 20px 40px -20px rgba(90,20,22,.85)}
+.advent::before{content:"";position:absolute;inset:8px;border:1px solid rgba(247,236,220,.28);border-radius:19px;pointer-events:none}
+.advent-snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(247,236,220,.55) 1.2px,transparent 1.6px),radial-gradient(circle,rgba(247,236,220,.35) 1px,transparent 1.4px);background-size:70px 70px,110px 110px;background-position:0 0,35px 50px;animation:advSnow 14s linear infinite}
+@keyframes advSnow{to{background-position:0 280px,35px 490px}}
+.advent-txt{position:relative;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.advent .label{color:#E6B357}
+.advent h2{font-size:clamp(28px,3.6vw,40px);line-height:1.02;color:#F7ECDC}
+.advent p{margin:0;max-width:52ch;color:#EBD3C4;font-size:14.5px}
+.advent-btn{margin-top:8px;display:inline-flex;align-items:center;gap:8px;background:#F7ECDC;color:#5a1416;border-radius:999px;padding:11px 22px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 3px 0 #E6B357}
+.advent-wins{position:relative;display:grid;grid-template-columns:repeat(3,58px);gap:10px}
+.advent-win{height:66px;border:1.5px solid rgba(247,236,220,.75);border-radius:29px 29px 6px 6px;display:grid;place-items:center;font-family:var(--body);font-weight:600;font-size:17px;color:#F7ECDC;background:rgba(58,11,13,.35)}
+.advent-win.open{background:radial-gradient(circle at 50% 60%,#ffd06a 0%,#E6B357 55%,#b8862f 100%);color:#5a1416;border-color:#f6d38a;box-shadow:0 0 18px rgba(255,208,106,.55)}
+@media (max-width:700px){
+  .advent{grid-template-columns:1fr;padding:24px 22px 26px;gap:20px;margin-bottom:34px}
+  .advent-wins{grid-template-columns:repeat(6,1fr);gap:7px;order:-1}
+  .advent-win{height:48px;font-size:14px;border-radius:22px 22px 5px 5px}
+  .advent-btn{align-self:stretch;justify-content:center}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -1898,6 +1919,19 @@ textarea{min-height:76px;resize:vertical}
     </div>
   </section>
 
+
+
+  <a class="advent" href="https://polliafan-prog.github.io/advent/" aria-label="Зимний адвент логопеда: открыть">
+    <span class="advent-snow" aria-hidden="true"></span>
+    <span class="advent-txt">
+      <span class="label">Бесплатно · декабрь</span>
+      <h2>Зимний адвент логопеда</h2>
+      <p>Шесть окошек с играми-подарками. Новое окошко открывается 1, 5, 10, 15, 20 и 25 декабря, а открытые игры остаются с вами.</p>
+      <span class="advent-btn">Открыть адвент →</span>
+    </span>
+    <span class="advent-wins" aria-hidden="true" id="adventWins"><span class="advent-win">1</span><span class="advent-win">5</span><span class="advent-win">10</span><span class="advent-win">15</span><span class="advent-win">20</span><span class="advent-win">25</span></span>
+  </a>
+  <script>(function(){var d=new Date();if(d.getMonth()!==11&&d.getMonth()!==0)return;var open=d.getMonth()===0?99:d.getDate();document.querySelectorAll('#adventWins .advent-win').forEach(function(w){if(+w.textContent<=open)w.classList.add('open')});})();</script>
 
   <section class="intro how" id="how">
     <div class="steps-head"><span class="label">Как заказать</span><h2>Три шага до игры</h2></div>
